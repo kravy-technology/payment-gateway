@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { PaymentService } from "@/services/payments";
 
-export const POST = async (request: NextRequest) => {
+export const POST = async (request: NextRequest, { params }: { params: { gateway: string } }) => {
   try {
     const body = await request.json();
-    const gateway = request.nextUrl.searchParams.get("gateway");
+    const { gateway } = await params;
 
     if (!gateway) {
       return NextResponse.json(
@@ -37,12 +37,11 @@ export const POST = async (request: NextRequest) => {
   }
 };
 
-export const PATCH = async (request: NextRequest) => {
+export const PATCH = async (request: NextRequest, { params }: { params: { gateway: string } }) => {
   try {
     const body = await request.json();
-    const gateway = request.nextUrl.searchParams.get("gateway");
     const payment_id = request.nextUrl.searchParams.get("payment_id");
-
+    const { gateway } = await params;
     if (!gateway || !payment_id) {
       return NextResponse.json(
         {
